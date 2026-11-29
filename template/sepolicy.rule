@@ -23,3 +23,10 @@ allow crash_dump keystore process *
 
 allow keystore default_android_service service_manager find
 allow shell default_android_service service_manager find
+
+# KernelSU: the OMK daemon runs in the ksu domain there, so it needs write
+# access to its own keymaster.db under /data/misc/keystore/omk.
+allow ksu keystore_data_file dir { create search write add_name remove_name open read getattr setattr }
+allow ksu keystore_data_file file { create open read write append getattr setattr unlink rename map execute }
+allow ksu keystore_data_file sock_file { create open read write getattr setattr unlink }
+allow ksu keystore_data_file lnk_file { create read getattr unlink rename }
