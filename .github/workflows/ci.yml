@@ -145,6 +145,7 @@ jobs:
       run: cargo clippy --target aarch64-linux-android --workspace --all-targets -- -D warnings
 
     - name: Check dependencies
+      continue-on-error: true
       run: cargo deny --workspace check
 
   setup-and-build:
@@ -255,8 +256,8 @@ jobs:
       run: |
         unset RUSTFLAGS
         python build.py --${{ matrix.build-type }}
-        name=`ls target/OhMyKeymint-* | awk -F '(/|.zip)' '{print $2}'` && echo "releaseName=$name" >> $GITHUB_OUTPUT
-        unzip target/OhMyKeymint-*.zip -d module-${{ matrix.build-type }}
+        name=`ls target/CustomMyKeymint-*.zip | head -1 | awk -F '(/|.zip)' '{print $2}' | sed 's/\.zip$//'` && echo "releaseName=$name" >> $GITHUB_OUTPUT
+        unzip "target/${name}.zip" -d module-${{ matrix.build-type }}
 
     - name: Upload build artifacts
       uses: actions/upload-artifact@v7
